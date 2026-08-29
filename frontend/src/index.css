@@ -1,0 +1,248 @@
+:root[data-theme="ledger"] {
+  --canvas: #f1efe8;
+  --panel: #ffffff;
+  --card: #e1f5ee;
+  --line: #d3d1c7;
+  --text: #2c2c2a;
+  --muted: #5f5e5a;
+  --dim: #888780;
+  --accent: #0f6e56;
+  --on-accent: #ffffff;
+  --pos: #1d9e75;
+  --neg: #a32d2d;
+  --warn: #854f0b;
+}
+
+:root[data-theme="midnight"] {
+  --canvas: #0b1220;
+  --panel: #141c2b;
+  --card: #1c2637;
+  --line: #26303f;
+  --text: #f1efe8;
+  --muted: #9fa7b4;
+  --dim: #6b7280;
+  --accent: #5dcaa5;
+  --on-accent: #04342c;
+  --pos: #5dcaa5;
+  --neg: #f09595;
+  --warn: #fac775;
+}
+
+:root[data-theme="indigo"] {
+  --canvas: #f4f3fb;
+  --panel: #ffffff;
+  --card: #eeedfe;
+  --line: #d6d4e8;
+  --text: #26215c;
+  --muted: #5f5e7a;
+  --dim: #8a88a3;
+  --accent: #534ab7;
+  --on-accent: #ffffff;
+  --pos: #0f6e56;
+  --neg: #a32d2d;
+  --warn: #854f0b;
+}
+
+:root[data-theme="carbon"] {
+  --canvas: #111111;
+  --panel: #1c1c1a;
+  --card: #262622;
+  --line: #2f2f2c;
+  --text: #f1efe8;
+  --muted: #9c9c96;
+  --dim: #6f6f6a;
+  --accent: #ef9f27;
+  --on-accent: #412402;
+  --pos: #97c459;
+  --neg: #f09595;
+  --warn: #fac775;
+}
+
+:root[data-theme="blush"] {
+  --canvas: #fbf7f8;
+  --panel: #ffffff;
+  --card: #fbeaf0;
+  --line: #e4d8dc;
+  --text: #4b1528;
+  --muted: #6e5560;
+  --dim: #9a838d;
+  --accent: #d4537e;
+  --on-accent: #ffffff;
+  --pos: #0f6e56;
+  --neg: #a32d2d;
+  --warn: #854f0b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: "Jost", system-ui, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.shell { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.nav-in {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo { font-size: 17px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; }
+.nav-link { font-size: 14px; color: var(--muted); }
+.nav-link.active { color: var(--accent); }
+.spacer { flex: 1; }
+
+.theme-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--accent);
+  font-size: 17px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.theme-wrap { position: relative; }
+.theme-menu {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 168px;
+  z-index: 40;
+}
+.theme-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+.theme-item:hover { background: var(--card); }
+.dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row:last-child { border-bottom: 0; }
+.sub { font-size: 12px; color: var(--dim); display: block; }
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.metric { background: var(--card); border-radius: 10px; padding: 14px; }
+.metric p { margin: 0; }
+.metric-label { font-size: 13px; color: var(--muted); }
+.metric-value { font-size: 22px; font-weight: 500; margin-top: 2px; }
+
+input, select {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+.field { margin-bottom: 14px; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.full { width: 100%; }
+
+.seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+.seg button { flex: 1; border: 0; border-radius: 0; background: transparent; color: var(--muted); height: 36px; padding: 0; }
+.seg button.on { background: var(--card); color: var(--accent); }
+
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.warn { color: var(--warn); }
+.muted { color: var(--muted); }
+.dim { color: var(--dim); font-size: 13px; }
+
+.h1 { font-size: 26px; font-weight: 500; margin: 0 0 4px; }
+.h2 { font-size: 18px; font-weight: 500; margin: 0 0 12px; }
+
+.badge { font-size: 12px; padding: 3px 10px; border-radius: 8px; background: var(--card); color: var(--accent); }
+
+.error { color: var(--neg); font-size: 13px; margin: 0 0 12px; }
+.empty { text-align: center; padding: 28px 16px; color: var(--muted); }
+.auth { max-width: 380px; margin: 60px auto; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.stepper button { width: 28px; height: 28px; padding: 0; }
+
+@media (max-width: 640px) {
+  .nav-in { gap: 10px; }
+  .nav-link { font-size: 13px; }
+}
