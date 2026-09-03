@@ -173,7 +173,7 @@ export default function ChatBot() {
       bot(
         `Done. "${d.name}" is created with ${money(d.amount)} for ${d.description}, split ${MODES.find((m) => m.id === d.mode).label.toLowerCase()} between ${all.length} people.`,
       );
-      bot("You can open it from your dashboard. Anything else?");
+      bot("You can open itfrom your dashboard. Anything else?");
       reset();
     } catch (e) {
       bot(`That did not go through: ${e.message}`);
